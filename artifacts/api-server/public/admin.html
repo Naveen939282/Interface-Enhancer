@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ramdev Interior — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --gold:#C9A84C; --gold-dim:#7a621f; --black:#0A0A0A;
+  --dark:#111; --dark2:#1a1a1a; --dark3:#222;
+  --text:#E8E4DC; --muted:#8a8478; --border:rgba(201,168,76,0.2);
+  --ease: cubic-bezier(0.16,1,0.3,1);
+}
+body { background:var(--black); color:var(--text); font-family:'Jost',sans-serif; font-weight:300; min-height:100vh; }
+
+/* LOGIN */
+#loginScreen {
+  position:fixed; inset:0; display:flex;
+  align-items:center; justify-content:center;
+  background:var(--black); z-index:100;
+}
+.login-box {
+  width:360px; padding:3rem 2.5rem;
+  border:0.5px solid var(--border); background:var(--dark);
+}
+.login-logo {
+  font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:300;
+  color:var(--gold); letter-spacing:0.15em; margin-bottom:0.3rem;
+}
+.login-logo span { font-style:italic; color:var(--text); }
+.login-sub { font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:2.5rem; }
+.field { display:flex; flex-direction:column; gap:0.4rem; margin-bottom:1.2rem; }
+.field label { font-size:0.63rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); }
+.field input {
+  background:var(--dark2); border:0.5px solid var(--border);
+  color:var(--text); padding:0.8rem 1rem;
+  font-family:'Jost',sans-serif; font-size:0.9rem; font-weight:300;
+  outline:none; border-radius:0; transition:border-color 0.3s;
+}
+.field input:focus { border-color:var(--gold-dim); }
+.btn-gold {
+  width:100%; padding:0.9rem; background:transparent;
+  border:0.5px solid var(--gold); color:var(--gold);
+  font-family:'Jost',sans-serif; font-size:0.75rem;
+  letter-spacing:0.25em; text-transform:uppercase;
+  cursor:pointer; position:relative; overflow:hidden;
+  transition:color 0.3s;
+}
+.btn-gold::before {
+  content:''; position:absolute; inset:0;
+  background:var(--gold); transform:scaleX(0);
+  transform-origin:left; transition:transform 0.35s var(--ease);
+}
+.btn-gold:hover { color:var(--black); }
+.btn-gold:hover::before { transform:scaleX(1); }
+.btn-gold span { position:relative; z-index:1; }
+.login-err { font-size:0.75rem; color:#e05a5a; margin-top:0.8rem; display:none; }
+
+/* MAIN */
+#adminMain { display:none; min-height:100vh; }
+header {
+  position:sticky; top:0; background:rgba(10,10,10,0.95);
+  backdrop-filter:blur(10px); border-bottom:0.5px solid var(--border);
+  padding:1rem 2rem; display:flex; align-items:center; justify-content:space-between; z-index:50;
+}
+.admin-logo { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:300; color:var(--gold); letter-spacing:0.1em; }
+.admin-logo span { font-style:italic; color:var(--text); }
+.header-right { display:flex; align-items:center; gap:1.5rem; }
+.logout-btn {
+  background:none; border:0.5px solid var(--border); color:var(--muted);
+  padding:0.4rem 1rem; font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase;
+  cursor:pointer; transition:color 0.3s, border-color 0.3s;
+}
+.logout-btn:hover { color:var(--gold); border-color:rgba(201,168,76,0.5); }
+
+.main-wrap { max-width:1100px; margin:0 auto; padding:3rem 2rem; }
+
+/* TABS */
+.tabs { display:flex; gap:0; border-bottom:0.5px solid var(--border); margin-bottom:3rem; }
+.tab {
+  padding:0.8rem 1.8rem; font-size:0.72rem; letter-spacing:0.18em;
+  text-transform:uppercase; cursor:pointer; background:none; border:none;
+  color:var(--muted); border-bottom:1.5px solid transparent; margin-bottom:-0.5px;
+  transition:color 0.3s, border-color 0.3s;
+}
+.tab.active { color:var(--gold); border-bottom-color:var(--gold); }
+
+.panel { display:none; }
+.panel.active { display:block; }
+
+/* UPLOAD PANEL */
+.upload-card {
+  background:var(--dark); border:0.5px solid var(--border); padding:2.5rem;
+}
+.upload-title {
+  font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:300;
+  margin-bottom:0.5rem;
+}
+.upload-sub { font-size:0.8rem; color:var(--muted); margin-bottom:2rem; line-height:1.8; }
+
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.5rem; }
+.form-sel {
+  background:var(--dark2); border:0.5px solid var(--border);
+  color:var(--text); padding:0.85rem 1rem;
+  font-family:'Jost',sans-serif; font-size:0.88rem; font-weight:300;
+  outline:none; border-radius:0; width:100%; appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23C9A84C' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 1rem center;
+  transition:border-color 0.3s;
+}
+.form-sel:focus { border-color:var(--gold-dim); }
+.form-inp {
+  background:var(--dark2); border:0.5px solid var(--border);
+  color:var(--text); padding:0.85rem 1rem;
+  font-family:'Jost',sans-serif; font-size:0.88rem; font-weight:300;
+  outline:none; border-radius:0; width:100; transition:border-color 0.3s;
+}
+.form-inp:focus { border-color:var(--gold-dim); }
+
+/* Drop zone */
+#dropZone {
+  border:1px dashed var(--border); padding:3.5rem 2rem;
+  text-align:center; cursor:pointer;
+  transition:border-color 0.3s, background 0.3s;
+  margin-bottom:1.5rem; position:relative;
+}
+#dropZone.drag-over { border-color:var(--gold); background:rgba(201,168,76,0.05); }
+#dropZone input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+.drop-icon { font-size:2.5rem; margin-bottom:1rem; opacity:0.5; }
+.drop-text { font-size:0.85rem; color:var(--muted); line-height:2; }
+.drop-text strong { color:var(--gold); font-weight:400; }
+
+/* Preview grid */
+#previewGrid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+  gap:0.75rem; margin-bottom:1.5rem;
+}
+.preview-item {
+  position:relative; aspect-ratio:1; overflow:hidden;
+  border:0.5px solid var(--border);
+}
+.preview-item img { width:100%; height:100%; object-fit:cover; display:block; }
+.preview-remove {
+  position:absolute; top:4px; right:4px;
+  background:rgba(0,0,0,0.8); border:none; color:white;
+  width:22px; height:22px; border-radius:50%; cursor:pointer;
+  font-size:10px; display:flex; align-items:center; justify-content:center;
+}
+
+/* Progress / status */
+#uploadStatus { font-size:0.8rem; color:var(--muted); margin-top:0.8rem; min-height:1.2em; }
+#uploadStatus.success { color:#6dcc8a; }
+#uploadStatus.error   { color:#e05a5a; }
+.progress-bar-wrap { height:3px; background:var(--dark3); margin-top:0.8rem; display:none; }
+.progress-bar-fill { height:100%; background:var(--gold); width:0%; transition:width 0.3s; }
+
+/* GALLERY PANEL */
+.cat-filter { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2rem; }
+.cat-chip {
+  border:0.5px solid var(--border); background:rgba(255,255,255,0.02);
+  color:var(--muted); padding:0.45rem 0.9rem;
+  font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase;
+  cursor:pointer; transition:all 0.3s;
+}
+.cat-chip.active { background:rgba(201,168,76,0.12); border-color:rgba(201,168,76,0.6); color:var(--gold); }
+.photo-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:1rem;
+}
+.photo-card {
+  background:var(--dark2); border:0.5px solid var(--border);
+  overflow:hidden; position:relative;
+}
+.photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+.photo-card-info { padding:0.75rem; }
+.photo-cat {
+  font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:0.2rem;
+}
+.photo-date { font-size:0.68rem; color:var(--muted); }
+.photo-del {
+  position:absolute; top:6px; right:6px;
+  background:rgba(0,0,0,0.85); border:0.5px solid rgba(201,168,76,0.3);
+  color:var(--gold); padding:3px 8px; font-size:0.62rem;
+  letter-spacing:0.1em; cursor:pointer; transition:background 0.3s;
+}
+.photo-del:hover { background:rgba(180,40,40,0.85); color:white; border-color:transparent; }
+.empty-state { padding:4rem 2rem; text-align:center; color:var(--muted); font-size:0.85rem; }
+
+@media(max-width:600px) {
+  .form-row { grid-template-columns:1fr; }
+  .main-wrap { padding:2rem 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">Ramdev <span>Interior</span></div>
+    <div class="login-sub">Admin Panel</div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="passInput" placeholder="Enter admin password" />
+    </div>
+    <button class="btn-gold" onclick="doLogin()"><span>Enter →</span></button>
+    <div class="login-err" id="loginErr">Incorrect password. Try again.</div>
+  </div>
+</div>
+
+<!-- ADMIN MAIN -->
+<div id="adminMain">
+  <header>
+    <div class="admin-logo">Ramdev <span>Interior</span> <small style="font-size:0.6rem;color:var(--muted);letter-spacing:0.15em;"> — ADMIN</small></div>
+    <div class="header-right">
+      <a href="/" target="_blank" style="font-size:0.68rem;color:var(--muted);text-decoration:none;letter-spacing:0.12em;">View Site ↗</a>
+      <button class="logout-btn" onclick="doLogout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="main-wrap">
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('upload',this)">Upload Photos</button>
+      <button class="tab" onclick="showTab('gallery',this)">Manage Gallery</button>
+    </div>
+
+    <!-- UPLOAD PANEL -->
+    <div class="panel active" id="panel-upload">
+      <div class="upload-card">
+        <div class="upload-title">Upload Project Photos</div>
+        <p class="upload-sub">
+          Select a category, optionally add a title, then drag &amp; drop your photos or click to browse.<br/>
+          Accepted: JPG, PNG, WebP · Max 15 MB per file · Up to 30 files at once.
+        </p>
+
+        <div class="form-row">
+          <div>
+            <label style="font-size:0.63rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:0.5rem;">Category</label>
+            <select class="form-sel" id="catSelect">
+              <option value="Living Room">Living Room</option>
+              <option value="Bedroom">Bedroom</option>
+              <option value="Kitchen">Kitchen</option>
+              <option value="Office">Office</option>
+              <option value="Ceiling &amp; Lighting">Ceiling &amp; Lighting</option>
+              <option value="Others">Others</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.63rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:0.5rem;">Title (optional)</label>
+            <input type="text" class="form-inp" id="titleInput" placeholder="e.g. Modern Master Bedroom" style="width:100%"/>
+          </div>
+        </div>
+
+        <div id="dropZone">
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple />
+          <div class="drop-icon">📁</div>
+          <div class="drop-text">
+            <strong>Drop photos here</strong><br/>
+            or click to browse your files
+          </div>
+        </div>
+
+        <div id="previewGrid"></div>
+
+        <button class="btn-gold" id="uploadBtn" onclick="doUpload()" style="width:auto;padding:0.9rem 3rem;"><span>Upload Photos →</span></button>
+        <div class="progress-bar-wrap" id="progressWrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+        <div id="uploadStatus"></div>
+      </div>
+    </div>
+
+    <!-- GALLERY PANEL -->
+    <div class="panel" id="panel-gallery">
+      <div class="cat-filter" id="catFilter">
+        <button class="cat-chip active" data-cat="" onclick="filterGallery('')">All</button>
+        <button class="cat-chip" data-cat="Living Room"        onclick="filterGallery('Living Room')">Living Room</button>
+        <button class="cat-chip" data-cat="Bedroom"            onclick="filterGallery('Bedroom')">Bedroom</button>
+        <button class="cat-chip" data-cat="Kitchen"            onclick="filterGallery('Kitchen')">Kitchen</button>
+        <button class="cat-chip" data-cat="Office"             onclick="filterGallery('Office')">Office</button>
+        <button class="cat-chip" data-cat="Ceiling &amp; Lighting" onclick="filterGallery('Ceiling &amp; Lighting')">Ceiling &amp; Lighting</button>
+        <button class="cat-chip" data-cat="Others"             onclick="filterGallery('Others')">Others</button>
+      </div>
+      <div class="photo-grid" id="photoGrid"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASS_KEY = 'ri_admin_pass';
+let adminPass  = '';
+let selectedFiles = [];
+
+/* ── LOGIN ── */
+function doLogin() {
+  const val = document.getElementById('passInput').value.trim();
+  if (!val) return;
+  adminPass = val;
+  fetch('/api/photos', { headers: { 'x-admin-password': val } })
+    .then(r => {
+      if (r.ok) {
+        sessionStorage.setItem(PASS_KEY, val);
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('adminMain').style.display   = 'block';
+        loadGallery();
+      } else {
+        document.getElementById('loginErr').style.display = 'block';
+      }
+    });
+}
+document.getElementById('passInput').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+function doLogout() {
+  sessionStorage.removeItem(PASS_KEY);
+  location.reload();
+}
+
+/* Auto-login from session */
+const saved = sessionStorage.getItem(PASS_KEY);
+if (saved) { adminPass = saved; document.getElementById('passInput').value = saved; doLogin(); }
+
+/* ── TABS ── */
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'gallery') loadGallery();
+}
+
+/* ── DROP ZONE ── */
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault(); dropZone.classList.remove('drag-over');
+  addFiles(Array.from(e.dataTransfer.files));
+});
+fileInput.addEventListener('change', () => {
+  addFiles(Array.from(fileInput.files));
+  fileInput.value = '';
+});
+
+function addFiles(files) {
+  files.filter(f => /\.(jpe?g|png|webp)$/i.test(f.name)).forEach(f => {
+    if (!selectedFiles.find(s => s.name === f.name && s.size === f.size)) {
+      selectedFiles.push(f);
+    }
+  });
+  renderPreviews();
+}
+
+function renderPreviews() {
+  const grid = document.getElementById('previewGrid');
+  grid.innerHTML = '';
+  selectedFiles.forEach((f, i) => {
+    const url  = URL.createObjectURL(f);
+    const item = document.createElement('div');
+    item.className = 'preview-item';
+    item.innerHTML = `<img src="${url}" alt="${f.name}"/>
+      <button class="preview-remove" onclick="removeFile(${i})">✕</button>`;
+    grid.appendChild(item);
+  });
+}
+
+function removeFile(idx) {
+  selectedFiles.splice(idx, 1);
+  renderPreviews();
+}
+
+/* ── UPLOAD ── */
+async function doUpload() {
+  if (!selectedFiles.length) { setStatus('Please select at least one photo.', 'error'); return; }
+  const cat   = document.getElementById('catSelect').value;
+  const title = document.getElementById('titleInput').value.trim();
+
+  const fd = new FormData();
+  selectedFiles.forEach(f => fd.append('photos', f));
+  fd.append('category', cat);
+  if (title) fd.append('title', title);
+
+  document.getElementById('uploadBtn').disabled = true;
+  document.getElementById('progressWrap').style.display = 'block';
+  animateProgress();
+  setStatus('Uploading…', '');
+
+  try {
+    const res  = await fetch('/api/photos/upload', {
+      method: 'POST',
+      headers: { 'x-admin-password': adminPass },
+      body: fd,
+    });
+    const data = await res.json();
+    if (res.ok) {
+      document.getElementById('progressFill').style.width = '100%';
+      setStatus(`✓ ${data.uploaded} photo${data.uploaded !== 1 ? 's' : ''} uploaded to "${cat}" successfully!`, 'success');
+      selectedFiles = [];
+      renderPreviews();
+      document.getElementById('titleInput').value = '';
+    } else {
+      setStatus('Upload failed: ' + (data.error || 'Unknown error'), 'error');
+    }
+  } catch {
+    setStatus('Network error. Please try again.', 'error');
+  }
+  setTimeout(() => {
+    document.getElementById('uploadBtn').disabled = false;
+    document.getElementById('progressWrap').style.display = 'none';
+    document.getElementById('progressFill').style.width = '0%';
+  }, 2000);
+}
+
+function animateProgress() {
+  let w = 0;
+  const fill = document.getElementById('progressFill');
+  const iv = setInterval(() => {
+    w = Math.min(88, w + Math.random() * 12 + 4);
+    fill.style.width = w + '%';
+    if (w >= 88) clearInterval(iv);
+  }, 200);
+}
+
+function setStatus(msg, cls) {
+  const el = document.getElementById('uploadStatus');
+  el.textContent = msg;
+  el.className   = cls;
+}
+
+/* ── GALLERY ── */
+let allPhotos = [];
+let activeFilter = '';
+
+async function loadGallery() {
+  try {
+    const res = await fetch('/api/photos');
+    allPhotos = await res.json();
+    renderGallery();
+  } catch { console.error('Failed to load gallery'); }
+}
+
+function filterGallery(cat) {
+  activeFilter = cat;
+  document.querySelectorAll('.cat-chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.cat === cat);
+  });
+  renderGallery();
+}
+
+function renderGallery() {
+  const grid = document.getElementById('photoGrid');
+  const photos = activeFilter ? allPhotos.filter(p => p.category === activeFilter) : allPhotos;
+  if (!photos.length) {
+    grid.innerHTML = '<div class="empty-state">No photos uploaded yet for this category.</div>';
+    return;
+  }
+  grid.innerHTML = photos.map(p => `
+    <div class="photo-card" id="card-${p.id}">
+      <img src="/uploads/${p.filename}" alt="${p.category}" loading="lazy" onerror="this.parentElement.remove()"/>
+      <button class="photo-del" onclick="deletePhoto('${p.id}')">Delete</button>
+      <div class="photo-card-info">
+        <div class="photo-cat">${p.category}</div>
+        <div class="photo-date">${new Date(p.uploadedAt).toLocaleDateString('en-IN', {day:'numeric',month:'short',year:'numeric'})}</div>
+      </div>
+    </div>`).join('');
+}
+
+async function deletePhoto(id) {
+  if (!confirm('Delete this photo permanently?')) return;
+  const res = await fetch(`/api/photos/${id}`, {
+    method: 'DELETE',
+    headers: { 'x-admin-password': adminPass },
+  });
+  if (res.ok) {
+    allPhotos = allPhotos.filter(p => p.id !== id);
+    renderGallery();
+  }
+}
+</script>
+</body>
+</html>

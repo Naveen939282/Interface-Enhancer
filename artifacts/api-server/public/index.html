@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ramdev Interior – Guntakal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dim: #7a621f;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1a1a1a;
+    --dark3: #222222;
+    --text: #E8E4DC;
+    --text-muted: #8a8478;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.5rem 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 5vw;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { font-style: italic; color: var(--text); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 1px; background: var(--text); transition: 0.3s;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh; position: relative;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to top, rgba(10,10,10,1) 0%, rgba(10,10,10,0.3) 50%, rgba(10,10,10,0.1) 100%),
+      linear-gradient(135deg, #1a1208 0%, #0f0d08 50%, #0a0a0a 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .hero-circle {
+    position: absolute; border-radius: 50%;
+    border: 0.5px solid rgba(201,168,76,0.1);
+  }
+  .hero-circle-1 { width: 600px; height: 600px; top: -200px; right: -150px; }
+  .hero-circle-2 { width: 400px; height: 400px; top: 50px; right: 100px; }
+  .hero-circle-3 { width: 200px; height: 200px; top: 200px; right: 250px; border-color: rgba(201,168,76,0.2); }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 5vw 8vh;
+    max-width: 800px;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 1.2rem;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 40px; height: 0.5px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    max-width: 400px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 1rem;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-bottom: 0.5px solid var(--gold-dim);
+    padding-bottom: 0.5rem;
+    transition: gap 0.3s, border-color 0.3s;
+  }
+  .hero-cta:hover { gap: 1.5rem; border-color: var(--gold); }
+  .hero-cta::after { content: '→'; font-size: 1.1rem; }
+
+  .hero-scroll {
+    position: absolute; right: 5vw; bottom: 8vh;
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    z-index: 2;
+  }
+  .hero-scroll span {
+    writing-mode: vertical-rl;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .scroll-line {
+    width: 0.5px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 8rem 5vw; }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block; width: 30px; height: 0.5px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .divider {
+    width: 60px; height: 0.5px;
+    background: var(--gold);
+    margin: 2.5rem 0;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--dark); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .about-text p {
+    font-size: 0.95rem;
+    line-height: 2;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+  }
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 400;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 0.5px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+
+  /* ── OWNER CARDS – PORTRAIT STYLE ── */
+  .owners-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .owner-card {
+    background: var(--dark2);
+    border: 0.5px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.4s;
+  }
+  .owner-card:hover { border-color: rgba(201,168,76,0.5); }
+  .owner-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    z-index: 2;
+  }
+
+  /* Portrait photo — tall rectangle, full card width */
+  .owner-photo {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    max-height: 340px;
+    overflow: hidden;
+    background: var(--dark3);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    flex-shrink: 0;
+  }
+  /* Gradient overlay at bottom of portrait */
+  .owner-photo::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(to top, var(--dark2) 0%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .owner-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.8s ease;
+  }
+  .owner-card:hover .owner-photo img { transform: scale(1.04); }
+  .owner-photo-initials {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--gold);
+    opacity: 0.5;
+    letter-spacing: 0.05em;
+  }
+
+  /* Card text below portrait */
+  .owner-info {
+    padding: 1.5rem 1.8rem 2rem;
+    position: relative;
+    z-index: 2;
+  }
+  .owner-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.02em;
+  }
+  .owner-role {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .owner-bio {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    line-height: 1.95;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--black); }
+  .services-intro {
+    max-width: 600px;
+    margin-bottom: 5rem;
+  }
+  .services-intro p {
+    font-size: 0.95rem;
+    line-height: 2;
+    color: var(--text-muted);
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 0.5px solid var(--border);
+  }
+  .service-item {
+    padding: 3rem 2.5rem;
+    border-right: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+    cursor: default;
+  }
+  .service-item:hover { background: var(--dark2); }
+  .service-item:nth-child(3n) { border-right: none; }
+  .service-item:nth-child(n+4) { border-bottom: none; }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.15);
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    line-height: 1;
+    transition: color 0.4s;
+  }
+  .service-item:hover .service-num { color: rgba(201,168,76,0.3); }
+  .service-icon { font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--gold); }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+  .service-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.9; }
+  .service-line {
+    width: 30px; height: 0.5px;
+    background: var(--gold);
+    margin-bottom: 1.2rem;
+    transition: width 0.4s;
+  }
+  .service-item:hover .service-line { width: 50px; }
+
+  /* ══════════════════════════════════════════
+     PORTFOLIO – CATEGORY CARDS + SUB-VIEW
+  ══════════════════════════════════════════ */
+  #portfolio { background: var(--dark); }
+
+  .portfolio-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3.5rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .portfolio-link {
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-bottom: 0.5px solid var(--gold-dim);
+    padding-bottom: 0.3rem;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .portfolio-link:hover { color: var(--text); border-color: var(--gold); }
+
+  /* ── Category Cards Overview ── */
+  #catOverview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+    animation: fadeUp 0.5s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .cat-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--dark2);
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    border: none;
+    text-align: left;
+    transition: transform 0.01s; /* prevent layout shift */
+  }
+  .cat-card-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--dark3);
+    overflow: hidden;
+  }
+  .cat-card-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+    transition: transform 0.9s ease, opacity 0.5s ease;
+    transform: scale(1.08);
+  }
+  .cat-card:hover .cat-card-bg img {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+
+  /* Dark scrim at bottom */
+  .cat-card-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top,
+        rgba(10,10,10,0.95) 0%,
+        rgba(10,10,10,0.55) 45%,
+        rgba(10,10,10,0.1) 100%);
+    transition: opacity 0.4s;
+  }
+  .cat-card:hover .cat-card-scrim {
+    background:
+      linear-gradient(to top,
+        rgba(10,10,10,0.98) 0%,
+        rgba(10,10,10,0.65) 50%,
+        rgba(10,10,10,0.2) 100%);
+  }
+
+  .cat-card-content {
+    position: relative;
+    z-index: 2;
+  }
+  .cat-card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    opacity: 0.85;
+  }
+  .cat-card-num::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 0.5px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .cat-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+    transition: color 0.3s;
+  }
+  .cat-card:hover .cat-card-title { color: var(--gold-light); }
+
+  .cat-card-count {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .cat-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .cat-card:hover .cat-card-cta {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .cat-card-cta::after { content: '→'; }
+
+  /* Gold line decoration at top-left on hover */
+  .cat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 3px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    transition: width 0.5s ease;
+    z-index: 3;
+  }
+  .cat-card:hover::before { width: 60%; }
+
+  /* ── Sub-View (Photo Grid) ── */
+  #portfolioSubView {
+    display: none;
+    animation: slideInRight 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideOutRight {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(30px); }
+  }
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Breadcrumb navigation bar */
+  .sub-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 0.5px solid var(--border);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .sub-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: none;
+    border: 0.5px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.6rem 1.1rem;
+    cursor: pointer;
+    font-size: 0.7rem;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s, border-color 0.3s, transform 0.2s;
+  }
+  .back-btn::before { content: '←'; font-size: 0.9rem; }
+  .back-btn:hover {
+    color: var(--gold);
+    border-color: rgba(201,168,76,0.5);
+    transform: translateX(-2px);
+  }
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .breadcrumb-sep { color: rgba(201,168,76,0.4); }
+  .breadcrumb-current {
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .sub-nav-count {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .sub-category-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+    animation: slideInLeft 0.45s ease both;
+    animation-delay: 0.1s;
+  }
+  .sub-category-subtitle {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: slideInLeft 0.45s ease both;
+    animation-delay: 0.18s;
+  }
+
+  /* Sub-view masonry grid */
+  .sub-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1rem;
+  }
+
+  /* ── Shared Image Card ── */
+  .img-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--dark2);
+    border: 0.5px solid var(--border);
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+    transition: transform 0.7s ease, opacity 0.7s ease, border-color 0.3s;
+    cursor: pointer;
+  }
+  .img-card.revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .img-card:hover { border-color: rgba(201,168,76,0.4); }
+  .img-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.75s ease;
+  }
+  .img-card:hover img { transform: scale(1.06); }
+  .img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0) 58%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+  }
+  .img-card:hover .img-overlay { opacity: 1; }
+  .img-cat {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .img-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.15;
+  }
+
+  /* span helpers */
+  .span-3 { grid-column: span 3; }
+  .span-4 { grid-column: span 4; }
+  .span-5 { grid-column: span 5; }
+  .span-6 { grid-column: span 6; }
+  .span-7 { grid-column: span 7; }
+  .span-8 { grid-column: span 8; }
+  .span-9 { grid-column: span 9; }
+
+  .h-240 { min-height: 240px; }
+  .h-280 { min-height: 280px; }
+  .h-320 { min-height: 320px; }
+  .h-360 { min-height: 360px; }
+  .h-420 { min-height: 420px; }
+
+  /* gold dust */
+  .dust-layer {
+    pointer-events: none;
+    position: absolute; inset: 0;
+    overflow: hidden; z-index: 1;
+  }
+  .dust {
+    position: absolute;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.2);
+    box-shadow: 0 0 14px rgba(201,168,76,0.3);
+    filter: blur(0.2px);
+    animation: dustFloat 8s linear infinite;
+  }
+  @keyframes dustFloat {
+    0% { transform: translateY(20vh) translateX(0) scale(0.8); opacity: 0; }
+    10% { opacity: 0.9; }
+    100% { transform: translateY(-20vh) translateX(40px) scale(1.1); opacity: 0; }
+  }
+
+  /* ── PROCESS ── */
+  #process { background: var(--black); }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    border-top: 0.5px solid var(--border);
+    border-left: 0.5px solid var(--border);
+  }
+  .process-step {
+    padding: 3rem 2rem;
+    border-right: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    position: relative;
+  }
+  .process-arrow {
+    position: absolute; top: 50%; right: -1rem;
+    transform: translateY(-50%);
+    color: var(--gold); font-size: 1.2rem; z-index: 2;
+  }
+  .process-step:last-child .process-arrow { display: none; }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 300;
+    color: rgba(201,168,76,0.15);
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .step-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 0.8rem; }
+  .step-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.9; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--dark); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    max-width: 1100px;
+  }
+  .contact-info p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 2;
+    margin-bottom: 3rem;
+  }
+  .contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-detail { display: flex; align-items: flex-start; gap: 1.5rem; }
+  .contact-detail-icon {
+    width: 36px; height: 36px;
+    border: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 0.9rem; flex-shrink: 0;
+  }
+  .contact-detail-text label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: block; margin-bottom: 0.2rem;
+  }
+  .contact-detail-text span { font-size: 0.9rem; color: var(--text); }
+  .contact-detail-text a { font-size: 0.9rem; color: var(--text); text-decoration: none; }
+  .contact-detail-text a:hover { color: var(--gold); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1.5rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-group label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: var(--dark2);
+    border: 0.5px solid var(--border);
+    color: var(--text);
+    padding: 1rem 1.2rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem; font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+    appearance: none; -webkit-appearance: none;
+    border-radius: 0;
+  }
+  .form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23C9A84C' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1.2rem center;
+    padding-right: 2.5rem;
+  }
+  .form-group select option { background: var(--dark2); color: var(--text); }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--gold-dim); }
+  .form-group textarea { resize: vertical; min-height: 130px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .submit-btn {
+    background: transparent;
+    border: 0.5px solid var(--gold);
+    color: var(--gold);
+    padding: 1.2rem 3rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+    align-self: flex-start;
+  }
+  .submit-btn:hover { background: var(--gold); color: var(--black); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    border-top: 0.5px solid var(--border);
+    padding: 3rem 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+  }
+  .footer-copy { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.05em; }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── MOBILE NAV ── */
+  .mobile-menu {
+    display: none;
+    position: fixed; inset: 0; z-index: 99;
+    background: rgba(10,10,10,0.98);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 300;
+    color: var(--text); text-decoration: none;
+    letter-spacing: 0.05em; transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-close {
+    position: absolute; top: 2rem; right: 5vw;
+    color: var(--text-muted); font-size: 1.5rem;
+    cursor: pointer; background: none; border: none;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--dark2);
+    border: 0.5px solid var(--gold);
+    color: var(--text);
+    padding: 1rem 2rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    z-index: 200;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Fade-in animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* WhatsApp float */
+  .wa-float {
+    position: fixed; bottom: 2.5rem; right: 2rem;
+    z-index: 150;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;
+  }
+  .wa-tooltip {
+    background: var(--dark2);
+    border: 0.5px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    padding: 0.4rem 0.8rem;
+    white-space: nowrap;
+    opacity: 0; pointer-events: none;
+    transform: translateX(8px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .wa-float:hover .wa-tooltip { opacity: 1; transform: translateX(0); }
+  .wa-btn {
+    width: 52px; height: 52px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .wa-btn:hover { transform: scale(1.08); box-shadow: 0 6px 32px rgba(37,211,102,0.45); }
+  .wa-btn svg { width: 26px; height: 26px; fill: white; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    #catOverview { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .owners-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .service-item:nth-child(3n) { border-right: 0.5px solid var(--border); }
+    .service-item:nth-child(2n) { border-right: none; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    #catOverview { grid-template-columns: 1fr 1fr; }
+    .cat-card { min-height: 220px; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 5rem 5vw; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    #catOverview { grid-template-columns: 1fr; }
+    .sub-photo-grid { grid-template-columns: repeat(6, 1fr); }
+    .span-3, .span-4, .span-5 { grid-column: span 6; }
+    .span-6, .span-7, .span-8, .span-9 { grid-column: span 6; }
+    .owner-photo { max-height: 280px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Ramdev <span>Interior</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#portfolio" onclick="closeMobile()">Portfolio</a>
+  <a href="#process" onclick="closeMobile()">Process</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-circle hero-circle-1"></div>
+  <div class="hero-circle hero-circle-2"></div>
+  <div class="hero-circle hero-circle-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Guntakal · Andhra Pradesh</div>
+    <h1 class="hero-title">
+      Spaces that<br/>
+      <em>speak</em><br/>
+      for you.
+    </h1>
+    <p class="hero-subtitle">Premium interior design and execution — crafted to the highest standard, delivered with precision.</p>
+    <a href="#portfolio" class="hero-cta">View Our Work</a>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">Where craft<br/>meets <em>vision</em></h2>
+      <div class="divider"></div>
+      <p>Founded in Guntakal, <strong>Ramdev Interior</strong> was built on a belief that every space — no matter the size or budget — deserves thoughtful design and flawless execution.</p>
+      <p>We blend <strong>timeless aesthetics with modern sensibility</strong>, working closely with each client to understand their life before we begin drawing a single line. The result is interiors that feel deeply personal and enduringly beautiful.</p>
+      <p>From a single room transformation to a full turnkey build, our commitment remains unchanged: deliver excellence, every time.</p>
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div>
+          <div class="stat-num">150+</div>
+          <div class="stat-label">Projects Delivered</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+        <div>
+          <div class="stat-num">2</div>
+          <div class="stat-label">Expert Founders</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PORTRAIT OWNER CARDS -->
+    <div class="owners-grid fade-in">
+      <div class="owner-card">
+        <div class="owner-photo">
+          <img
+            src="owner1.jpg"
+            alt="Jandig Shanthilal"
+            onerror="this.style.display='none';"
+          />
+          <!-- Shown if image fails -->
+          <div class="owner-photo-initials" id="initials1" style="display:none;">JS</div>
+        </div>
+        <div class="owner-info">
+          <div class="owner-name">Jandig Shanthilal</div>
+          <div class="owner-role">Co-Founder & Design Director</div>
+          <p class="owner-bio">With a passion for spatial aesthetics and a keen eye for detail, Shanthilal leads the creative vision at Ramdev Interior, turning client dreams into timeless spaces.</p>
+        </div>
+      </div>
+      <div class="owner-card">
+        <div class="owner-photo">
+          <img
+            src="owner2.jpg"
+            alt="Jandig Jaswanth"
+            onerror="this.style.display='none';"
+          />
+          <div class="owner-photo-initials" id="initials2" style="display:none;">JJ</div>
+        </div>
+        <div class="owner-info">
+          <div class="owner-name">Jandig Jaswanth</div>
+          <div class="owner-role">Co-Founder & Project Lead</div>
+          <p class="owner-bio">Jaswanth brings precision and project mastery to every build, ensuring each interior is delivered on time, within budget, and to the highest standard.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-intro fade-in">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Every space,<br/><em>thoughtfully designed</em></h2>
+    <div class="divider"></div>
+    <p>From residential homes to commercial spaces, we offer end-to-end interior design services tailored to your lifestyle and budget.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-item fade-in">
+      <div class="service-num">01</div>
+      <div class="service-icon">◆</div>
+      <div class="service-line"></div>
+      <div class="service-name">Residential Interiors</div>
+      <p class="service-desc">Complete home design — from living rooms and bedrooms to kitchens and bathrooms. We turn your house into a home that tells your story.</p>
+    </div>
+    <div class="service-item fade-in">
+      <div class="service-num">02</div>
+      <div class="service-icon">◆</div>
+      <div class="service-line"></div>
+      <div class="service-name">Commercial Spaces</div>
+      <p class="service-desc">Offices, showrooms, restaurants, and retail spaces designed to impress clients and inspire your team.</p>
+    </div>
+    <div class="service-item fade-in">
+      <div class="service-num">03</div>
+      <div class="service-icon">◆</div>
+      <div class="service-line"></div>
+      <div class="service-name">Modular Furniture</div>
+      <p class="service-desc">Custom-built modular kitchens, wardrobes, and furniture that maximize space and complement your aesthetic.</p>
+    </div>
+    <div class="service-item fade-in">
+      <div class="service-num">04</div>
+      <div class="service-icon">◆</div>
+      <div class="service-line"></div>
+      <div class="service-name">False Ceiling & Lighting</div>
+      <p class="service-desc">Sophisticated ceiling designs paired with precision lighting to set the perfect ambience in every room.</p>
+    </div>
+    <div class="service-item fade-in">
+      <div class="service-num">05</div>
+      <div class="service-icon">◆</div>
+      <div class="service-line"></div>
+      <div class="service-name">Turnkey Execution</div>
+      <p class="service-desc">Full project management from concept to completion. We handle every vendor, contractor, and timeline — so you don't have to.</p>
+    </div>
+    <div class="service-item fade-in">
+      <div class="service-num">06</div>
+      <div class="service-icon">◆</div>
+      <div class="service-line"></div>
+      <div class="service-name">3D Visualization</div>
+      <p class="service-desc">Photorealistic 3D renders and walkthroughs of your space before a single nail is hammered — so you see it before you build it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-header fade-in">
+    <div>
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title">Selected<br/><em>Projects</em></h2>
+    </div>
+    <a href="#contact" class="portfolio-link">Start Your Project →</a>
+  </div>
+
+  <!-- Level 1: Category overview cards -->
+  <div id="catOverview"></div>
+
+  <!-- Level 2: Sub-view for a specific category -->
+  <div id="portfolioSubView">
+    <div class="sub-nav">
+      <div class="sub-nav-left">
+        <button class="back-btn" id="backBtn">Categories</button>
+        <div class="breadcrumb">
+          <span>Portfolio</span>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current" id="breadcrumbCurrent">—</span>
+        </div>
+      </div>
+      <div class="sub-nav-count" id="subNavCount"></div>
+    </div>
+    <div class="sub-category-title" id="subCatTitle"></div>
+    <div class="sub-category-subtitle" id="subCatSubtitle"></div>
+    <div class="sub-photo-grid" id="subPhotoGrid"></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="fade-in">
+    <div class="section-label">How We Work</div>
+    <h2 class="section-title">From vision<br/><em>to reality</em></h2>
+  </div>
+  <div class="process-grid">
+    <div class="process-step fade-in">
+      <div class="step-num">01</div>
+      <div class="step-name">Consultation</div>
+      <p class="step-desc">We meet, we listen. Understanding your lifestyle, taste, and budget is where every great project begins.</p>
+      <div class="process-arrow">→</div>
+    </div>
+    <div class="process-step fade-in">
+      <div class="step-num">02</div>
+      <div class="step-name">Concept Design</div>
+      <p class="step-desc">We craft mood boards, floor plans, and 3D renders so you can see and feel the space before it's built.</p>
+      <div class="process-arrow">→</div>
+    </div>
+    <div class="process-step fade-in">
+      <div class="step-num">03</div>
+      <div class="step-name">Execution</div>
+      <p class="step-desc">Our team of skilled craftsmen brings the design to life — on time, within budget, zero compromises on quality.</p>
+      <div class="process-arrow">→</div>
+    </div>
+    <div class="process-step fade-in">
+      <div class="step-num">04</div>
+      <div class="step-name">Handover</div>
+      <p class="step-desc">We do a final walkthrough together, make any last adjustments, and hand over a space that exceeds your expectations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="fade-in">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's design<br/><em>your space</em></h2>
+      <div class="divider"></div>
+      <p>Ready to transform your space? We'd love to hear about your project. Reach out and let's start a conversation.</p>
+      <div class="contact-details">
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">
+            <label>Location</label>
+            <span>Guntakal, Andhra Pradesh</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div class="contact-detail-text">
+            <label>Phone</label>
+            <a href="tel:+919398640167">+91 93986 40167</a>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <div class="contact-detail-text">
+            <label>Email</label>
+            <a href="mailto:jaswanthjangid65@gmail.com">jaswanthjangid65@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🕐</div>
+          <div class="contact-detail-text">
+            <label>Working Hours</label>
+            <span>Mon – Sat, 9:00 AM – 7:00 PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form fade-in" id="contactForm" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="Full name" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="your@email.com" />
+      </div>
+      <div class="form-group">
+        <label for="service">Service Interested In</label>
+        <select id="service">
+          <option value="">Select a service…</option>
+          <option>Residential Interiors</option>
+          <option>Commercial Spaces</option>
+          <option>Modular Furniture</option>
+          <option>False Ceiling &amp; Lighting</option>
+          <option>Turnkey Execution</option>
+          <option>3D Visualization</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Tell Us About Your Project</label>
+        <textarea id="message" placeholder="Describe your space, requirements, budget range…"></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Send Enquiry →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ramdev Interior</div>
+  <div class="footer-copy">© 2025 Ramdev Interior, Guntakal. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#portfolio">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Message sent! We'll contact you soon.</div>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float">
+  <div class="wa-tooltip">💬 Chat with us on WhatsApp</div>
+  <a class="wa-btn" href="https://wa.me/919398640167?text=Hi%2C%20I%20visited%20your%20website%20and%20I'm%20interested%20in%20your%20interior%20design%20services." target="_blank" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+</div>
+
+<script>
+(function () {
+  /* ── NAV SCROLL ── */
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  /* ── HAMBURGER ── */
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('open');
+  });
+  document.getElementById('mobileClose').addEventListener('click', closeMobile);
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+  window.closeMobile = closeMobile;
+
+  /* ── FADE-IN ON SCROLL ── */
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const fadeObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); fadeObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => fadeObs.observe(el));
+
+  /* ── OWNER PHOTO FALLBACK ── */
+  ['1','2'].forEach(n => {
+    const img = document.querySelector(`#initials${n}`);
+    const photo = img && img.closest('.owner-photo').querySelector('img');
+    if (photo) {
+      photo.addEventListener('error', () => {
+        photo.style.display = 'none';
+        img.style.display = '';
+      });
+    }
+  });
+
+  /* ════════════════════════════════════
+     PORTFOLIO — CATEGORY SYSTEM
+  ════════════════════════════════════ */
+  const categories = [
+    { key: 'Living Room',       range: [4,  16],  icon: '🛋', desc: 'Welcoming lounges & living spaces' },
+    { key: 'Bedroom',           range: [17, 28],  icon: '🛏', desc: 'Serene & luxurious sleeping quarters' },
+    { key: 'Kitchen',           range: [29, 40],  icon: '🍳', desc: 'Functional & beautiful modular kitchens' },
+    { key: 'Office',            range: [41, 50],  icon: '💼', desc: 'Productive commercial environments' },
+    { key: 'Ceiling & Lighting',range: [51, 57],  icon: '💡', desc: 'Signature false ceilings & lighting rigs' },
+    { key: 'Others',            range: [58, 61],  icon: '✦',  desc: 'Unique spaces & special projects' },
+  ];
+
+  const pad = n => String(n).padStart(4, '0');
+
+  const catForIndex = n => {
+    for (const c of categories) {
+      if (n >= c.range[0] && n <= c.range[1]) return c.key;
+    }
+    return 'Others';
+  };
+
+  /* Build full image list */
+  const allImages = []; // { src, cat, idx }
+  let idx = 0;
+  for (let n = 4; n <= 61; n++) {
+    idx++;
+    allImages.push({
+      src: `IMG-20260621-WA${pad(n)}.jpg`,
+      cat: catForIndex(n),
+      idx,
+    });
+  }
+
+  /* ── CARD LAYOUT HELPERS ── */
+  const colSpanOptions = [3, 4, 5, 6, 7, 8, 9];
+  const minHOptions    = [240, 280, 320, 360, 420];
+
+  const makeImgCard = ({ src, cat, idx }) => {
+    const card = document.createElement('div');
+    card.className = 'img-card';
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', `${cat} – photo ${idx}`);
+
+    const colSpan = colSpanOptions[idx % colSpanOptions.length];
+    const minH    = minHOptions[(idx + 2) % minHOptions.length];
+    card.classList.add(`span-${colSpan}`);
+    card.style.minHeight = minH + 'px';
+
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = `${cat} photo ${idx}`;
+    img.loading = 'lazy';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'img-overlay';
+    overlay.innerHTML = `
+      <div>
+        <div class="img-cat">${cat}</div>
+        <div class="img-title">Project Frame ${idx}</div>
+      </div>`;
+
+    card.appendChild(img);
+    card.appendChild(overlay);
+
+    card.addEventListener('click', () => openLightbox(src, cat));
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openLightbox(src, cat); });
+
+    return card;
+  };
+
+  /* ── CATEGORY OVERVIEW CARDS ── */
+  const catOverview  = document.getElementById('catOverview');
+  const subView      = document.getElementById('portfolioSubView');
+  const backBtn      = document.getElementById('backBtn');
+  const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
+  const subNavCount  = document.getElementById('subNavCount');
+  const subCatTitle  = document.getElementById('subCatTitle');
+  const subCatSubtitle = document.getElementById('subCatSubtitle');
+  const subPhotoGrid = document.getElementById('subPhotoGrid');
+
+  categories.forEach((cat, catIdx) => {
+    const imgs = allImages.filter(i => i.cat === cat.key);
+    const previewSrc = imgs[0] ? imgs[0].src : '';
+
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'cat-card';
+    card.setAttribute('aria-label', `Browse ${cat.key} projects`);
+    card.innerHTML = `
+      <div class="cat-card-bg">
+        ${previewSrc ? `<img src="${previewSrc}" alt="${cat.key}" loading="lazy" />` : ''}
+      </div>
+      <div class="cat-card-scrim"></div>
+      <div class="cat-card-content">
+        <div class="cat-card-num">${String(catIdx + 1).padStart(2,'0')} ${cat.icon}</div>
+        <div class="cat-card-title">${cat.key}</div>
+        <div class="cat-card-count">${imgs.length} project${imgs.length !== 1 ? 's' : ''}</div>
+        <div class="cat-card-cta">Explore</div>
+      </div>
+    `;
+
+    card.addEventListener('click', () => openCategory(cat, imgs));
+    catOverview.appendChild(card);
+  });
+
+  /* ── OPEN CATEGORY SUB-VIEW ── */
+  function openCategory(cat, imgs) {
+    /* Animate overview out */
+    catOverview.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+    catOverview.style.opacity = '0';
+    catOverview.style.transform = 'translateX(-20px)';
+
+    setTimeout(() => {
+      catOverview.style.display = 'none';
+      catOverview.style.opacity = '';
+      catOverview.style.transform = '';
+      catOverview.style.transition = '';
+
+      /* Populate sub-view */
+      breadcrumbCurrent.textContent = cat.key;
+      subNavCount.textContent = `${imgs.length} project${imgs.length !== 1 ? 's' : ''}`;
+      subCatTitle.textContent = cat.key;
+      subCatSubtitle.textContent = cat.desc;
+
+      subPhotoGrid.innerHTML = '';
+      imgs.forEach((imgData, i) => {
+        const card = makeImgCard(imgData);
+        subPhotoGrid.appendChild(card);
+      });
+
+      /* Show sub-view with animation */
+      subView.style.display = 'block';
+      subView.style.animation = 'none';
+      void subView.offsetWidth; /* force reflow */
+      subView.style.animation = 'slideInRight 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both';
+
+      /* Reveal image cards with stagger */
+      const newCards = subPhotoGrid.querySelectorAll('.img-card');
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('revealed');
+            revealObs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      newCards.forEach((c, i) => {
+        c.style.transitionDelay = Math.min(300, i * 40) + 'ms';
+        revealObs.observe(c);
+      });
+
+      /* Scroll to portfolio section */
+      document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 260);
+  }
+
+  /* ── BACK TO CATEGORY OVERVIEW ── */
+  function closeSubView() {
+    subView.style.animation = 'slideOutRight 0.3s ease both';
+    setTimeout(() => {
+      subView.style.display = 'none';
+      subPhotoGrid.innerHTML = '';
+
+      catOverview.style.display = 'grid';
+      catOverview.style.opacity = '0';
+      catOverview.style.transform = 'translateX(-20px)';
+      catOverview.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          catOverview.style.opacity = '1';
+          catOverview.style.transform = 'translateX(0)';
+        });
+      });
+
+      setTimeout(() => {
+        catOverview.style.transition = '';
+        catOverview.style.opacity = '';
+        catOverview.style.transform = '';
+      }, 380);
+
+      document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 280);
+  }
+
+  backBtn.addEventListener('click', closeSubView);
+
+  /* ── LIGHTBOX ── */
+  const modal = document.createElement('div');
+  Object.assign(modal.style, {
+    position: 'fixed', inset: '0',
+    background: 'rgba(0,0,0,0.88)',
+    display: 'none', zIndex: '1000',
+    alignItems: 'center', justifyContent: 'center',
+    padding: '5vw',
+    backdropFilter: 'blur(4px)',
+  });
+
+  const box = document.createElement('div');
+  Object.assign(box.style, {
+    maxWidth: '1100px', width: '100%',
+    background: 'rgba(17,17,17,0.96)',
+    border: '0.5px solid rgba(201,168,76,0.3)',
+    boxShadow: '0 24px 80px rgba(0,0,0,0.7)',
+    position: 'relative',
+  });
+
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.innerHTML = '✕';
+  Object.assign(closeBtn.style, {
+    position: 'absolute', top: '-14px', right: '0',
+    background: 'transparent', border: 'none',
+    color: 'white', fontSize: '20px', cursor: 'pointer',
+    lineHeight: '1',
+  });
+
+  const lightImg = document.createElement('img');
+  Object.assign(lightImg.style, { width: '100%', height: 'auto', display: 'block' });
+
+  const caption = document.createElement('div');
+  Object.assign(caption.style, {
+    padding: '0.9rem 1.4rem',
+    color: 'rgba(232,228,220,0.7)',
+    fontFamily: 'Jost, sans-serif',
+    fontWeight: '300',
+    letterSpacing: '0.18em',
+    fontSize: '0.72rem',
+    textTransform: 'uppercase',
+    borderTop: '0.5px solid rgba(201,168,76,0.15)',
+  });
+
+  box.appendChild(closeBtn);
+  box.appendChild(lightImg);
+  box.appendChild(caption);
+  modal.appendChild(box);
+  document.body.appendChild(modal);
+
+  function openLightbox(src, cat) {
+    lightImg.src = src;
+    caption.textContent = cat;
+    modal.style.display = 'flex';
+  }
+  function closeLightbox() { modal.style.display = 'none'; }
+
+  closeBtn.addEventListener('click', closeLightbox);
+  modal.addEventListener('click', e => { if (e.target === modal) closeLightbox(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  /* ── HERO GOLD DUST ── */
+  const hero = document.getElementById('hero');
+  if (hero) {
+    const dustLayer = document.createElement('div');
+    dustLayer.className = 'dust-layer';
+    dustLayer.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 12; i++) {
+      const d = document.createElement('div');
+      d.className = 'dust';
+      d.style.left   = (Math.random() * 100) + '%';
+      d.style.top    = (Math.random() * 100) + '%';
+      d.style.animationDelay    = (Math.random() * 8) + 's';
+      d.style.animationDuration = (6 + Math.random() * 6) + 's';
+      dustLayer.appendChild(d);
+    }
+    hero.appendChild(dustLayer);
+  }
+
+})();
+
+/* ── CONTACT FORM ── */
+function handleSubmit(e) {
+  e.preventDefault();
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+  e.target.reset();
+}
+</script>
+</body>
+</html>
